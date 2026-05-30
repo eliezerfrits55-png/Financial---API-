@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance API Dashboard</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="overview">
+            <div>
+                <p class="eyebrow">Finance API</p>
+                <h1>Tableau de bord des transactions</h1>
+            </div>
+            <div class="status-pill" id="apiStatus">Connexion...</div>
+        </section>
+
+        <section class="summary-grid" aria-label="Resume financier">
+            <article class="metric">
+                <span>Revenus</span>
+                <strong id="incomeValue">0 EUR</strong>
+            </article>
+            <article class="metric">
+                <span>Depenses</span>
+                <strong id="expenseValue">0 EUR</strong>
+            </article>
+            <article class="metric highlight">
+                <span>Solde</span>
+                <strong id="balanceValue">0 EUR</strong>
+            </article>
+            <article class="metric">
+                <span>Transactions</span>
+                <strong id="countValue">0</strong>
+            </article>
+        </section>
+
+        <section class="workspace">
+            <form id="transactionForm" class="panel">
+                <div class="panel-header">
+                    <h2>Ajouter une transaction</h2>
+                    <button type="submit">Ajouter</button>
+                </div>
+                <label>
+                    Titre
+                    <input name="title" type="text" placeholder="Ex: Abonnement logiciel" required>
+                </label>
+                <label>
+                    Montant
+                    <input name="amount" type="number" min="0.01" step="0.01" placeholder="49.90" required>
+                </label>
+                <label>
+                    Categorie
+                    <input name="category" type="text" placeholder="Outils">
+                </label>
+                <div class="segmented">
+                    <label>
+                        <input type="radio" name="type" value="income" checked>
+                        <span>Revenu</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="type" value="expense">
+                        <span>Depense</span>
+                    </label>
+                </div>
+                <p id="formMessage" class="form-message" role="status"></p>
+            </form>
+
+            <section class="panel">
+                <div class="panel-header">
+                    <h2>Tests API visuels</h2>
+                    <button type="button" id="runTestsButton">Lancer</button>
+                </div>
+                <div class="test-list" id="testList"></div>
+            </section>
+        </section>
+
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Historique</h2>
+                <select id="typeFilter" aria-label="Filtrer par type">
+                    <option value="">Tous</option>
+                    <option value="income">Revenus</option>
+                    <option value="expense">Depenses</option>
+                </select>
+            </div>
+            <div class="transaction-list" id="transactionList"></div>
+        </section>
+    </main>
+
+    <script src="/app.js"></script>
+</body>
+</html>
